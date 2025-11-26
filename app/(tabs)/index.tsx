@@ -1,31 +1,45 @@
-import { StyleSheet } from 'react-native';
+import { ZodiacCard } from '@/components/ZodiacCard';
+import { ZODIACS } from '@/constants/Zodiacs';
+import { homeStyles } from '@/styles/home';
+import React from 'react';
+import { FlatList, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-import EditScreenInfo from '@/components/EditScreenInfo';
-import { Text, View } from '@/components/Themed';
+export default function HomeScreen() {
+  const handleZodiacPress = (zodiacId: number, zodiacName: string) => {
+    console.log('Burç tıklandı:', zodiacId, zodiacName);
+    // TODO: Burç detay sayfasına yönlendir
+  };
 
-export default function TabOneScreen() {
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Tab One</Text>
-      <View style={styles.separator} lightColor="#eee" darkColor="rgba(255,255,255,0.1)" />
-      <EditScreenInfo path="app/(tabs)/index.tsx" />
-    </View>
+    <SafeAreaView style={homeStyles.container} edges={['top']}>
+      {/* Header */}
+      <View style={homeStyles.header}>
+        <Text style={homeStyles.greeting}>Merhaba 👋</Text>
+        <Text style={homeStyles.title}>Benim Burcum</Text>
+        <Text style={homeStyles.subtitle}>
+          Burcunu seç, kişisel analizini keşfet
+        </Text>
+      </View>
+
+      {/* Section Title */}
+      <Text style={homeStyles.sectionTitle}>Tüm Burçlar</Text>
+
+      {/* Burç Listesi */}
+      <FlatList
+        data={ZODIACS}
+        keyExtractor={(item) => item.id.toString()}
+        contentContainerStyle={homeStyles.listContainer}
+        renderItem={({ item }) => (
+          <View style={homeStyles.zodiacItem}>
+            <ZodiacCard
+              zodiac={item}
+              onPress={() => handleZodiacPress(item.id, item.name)}
+            />
+          </View>
+        )}
+        showsVerticalScrollIndicator={false}
+      />
+    </SafeAreaView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  title: {
-    fontSize: 20,
-    fontWeight: 'bold',
-  },
-  separator: {
-    marginVertical: 30,
-    height: 1,
-    width: '80%',
-  },
-});
